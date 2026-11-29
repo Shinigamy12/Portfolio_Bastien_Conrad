@@ -60,7 +60,7 @@ Les constructeurs de sites (Wix, Notion) ont aussi été écartés : ils gèrent
      - **Chef de projet** : d'une équipe de 4 sur un jeu Unity, en sprints de 2 semaines ;
      - **Développeur** : d'applications web et logicielles, en équipe Agile, du besoin au déploiement ;
      - **Product owner** : de mes propres outils, de l'idée à un produit qui tourne tout seul.
-3. **Projets phares**, en grandes cartes et dans cet ordre : Tower defense · SkinomiX AI · Outil de veille · EPF Core. Chaque carte affiche le titre, le rôle, une ligne de contexte et un lien vers la page du projet.
+3. **Projets phares**, en grandes cartes et dans cet ordre : Tower defense · SkinomiX AI · EPF Core · Outil de veille. Chaque carte affiche le titre, le rôle, une ligne de contexte et un lien vers la page du projet.
 4. **Autres projets**, en petites cartes : Ventilation modulaire · DevOpsApp · DailyNews. Chaque carte affiche le titre, une ligne, les technos et un lien vers la page.
 5. **Expériences**, en liste courte et sans page dédiée : Bleu-Blanc-Zèbre, Team communication EPF, Eurovia.
 6. **Contact :** email, LinkedIn et CV, en français et en anglais.

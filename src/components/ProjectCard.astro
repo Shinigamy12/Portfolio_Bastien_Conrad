@@ -1,0 +1,26 @@
+---
+import { projectsBase } from "../i18n/ui";
+import type { Lang } from "../i18n/ui";
+const { project, lang, variant } = Astro.props as {
+  project: { id: string; data: { title: string; role: string; summary: string; context: string; tech: string[] } };
+  lang: Lang;
+  variant: "featured" | "compact";
+};
+const { title, role, summary, context, tech } = project.data;
+const href = `${projectsBase(lang)}/${project.id.split("/")[1]}/`;
+---
+<article class={`card ${variant}`}>
+  <h3><a href={href}>{title}</a></h3>
+  {variant === "featured" ? (
+    <>
+      <p class="role">{role}</p>
+      <p>{summary}</p>
+      <p class="muted">{context}</p>
+    </>
+  ) : (
+    <>
+      <p>{summary}</p>
+      {tech.length > 0 && <p class="muted">{tech.join(" · ")}</p>}
+    </>
+  )}
+</article>

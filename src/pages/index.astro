@@ -1,0 +1,28 @@
+---
+import { SITE_URL } from "../config";
+import { t } from "../i18n/ui";
+const abs = (p: string) => new URL(p, SITE_URL).href;
+const title = t("fr", "siteTitle");
+const description = t("fr", "siteDescription");
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=/fr/" />
+    <link rel="canonical" href={abs("/fr/")} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Bastien Conrad</title>
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs("/")} />
+    <meta property="og:image" content={abs("/og-fr.png")} />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      if (!navigator.language.startsWith("fr")) location.replace("/en/");
+    </script>
+  </head>
+  <body>
+    <p><a href="/fr/">Français</a> · <a href="/en/">English</a></p>
+  </body>
+</html>

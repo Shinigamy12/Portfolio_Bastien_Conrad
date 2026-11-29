@@ -2,3 +2,10 @@ node_modules/
 dist/
 .astro/
 .superpowers/
+cv/*.aux
+cv/*.log
+cv/*.fls
+cv/*.fdb_latexmk
+cv/*.out
+cv/*.xdv
+cv/*.pdf

@@ -1,0 +1,16 @@
+{
+  "name": "portfolio",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "cv": "node scripts/build-cv.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.13"
+  }
+}

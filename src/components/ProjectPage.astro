@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import ContactButtons from "./ContactButtons.astro";
+import { projectsBase, t } from "../i18n/ui";
+import type { Lang } from "../i18n/ui";
+const { lang, slug } = Astro.props as { lang: Lang; slug: string };
+const all = (await getCollection("projects"))
+  .filter((p) => p.id.startsWith(`${lang}/`))
+  .sort((a, b) => a.data.order - b.data.order);
+const i = all.findIndex((p) => p.id === `${lang}/${slug}`);
+const project = all[i];
+const { title, summary, context, year, team, duration, tech, github, ongoing } = project.data;
+const { Content } = await render(project);
+const meta = [context, year, team, duration, ongoing && t(lang, "ongoing")].filter(Boolean).join(" · ");
+const other: Lang = lang === "fr" ? "en" : "fr";
+---
+<Base lang={lang} title={`${title} — Bastien Conrad`} description={summary} altPath={`${projectsBase(other)}/${slug}/`}>
+  <div style="margin-bottom:32px"><ContactButtons lang={lang} /></div>
+  <div class="project-layout">
+  <article class="project">
+    <h1>{title}</h1>
+    <p class="muted">{meta}</p>
+    {tech.length > 0 && <p class="muted">{tech.join(" · ")}</p>}
+    <Content />
+    {github && <p><a class="more" href={github} rel="noopener">{t(lang, "viewOnGithub")}</a></p>}
+  </article>
+  <aside class="project-nav" aria-label={t(lang, "navProjects")}>
+    <a class="btn secondary back" href={`/${lang}/#projets`}>{t(lang, "allProjects")}</a>
+    <h2>{t(lang, "navProjects")}</h2>
+    <ul>
+      {all.map((p) => (
+        <li>
+          <a href={`${projectsBase(lang)}/${p.id.split("/")[1]}/`} aria-current={p === project ? "page" : undefined}>
+            <span class="name">{p.data.title}</span>
+            <span class="role">{p.data.role}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+  </div>
+</Base>
+
+<style is:global>
+  .project h2 { margin-top: 32px; }
+  .project h1 { font-size: 36px; }
+  @media (max-width: 720px) { .project h1 { font-size: 26px; } }
+  /* Détail à gauche, autres projets à droite (en dessous sur petit écran). */
+  .project-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; align-items: start; padding-bottom: 48px; }
+  .project-nav { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .project-nav .back { display: block; text-align: center; font-weight: 600; margin-bottom: 18px; padding: 10px 16px; }
+  .project-nav .back:hover { background: var(--card-hover); }
+  .project-nav h2 { margin: 0 0 10px; }
+  .project-nav ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .project-nav li a { display: block; padding: 10px 12px; border-radius: 8px; border: 1px solid transparent; text-decoration: none; transition: border-color .15s, background-color .15s; }
+  .project-nav li a:hover, .project-nav li a:focus-visible { border-color: var(--accent); background: var(--card-hover); outline: none; }
+  .project-nav .name { display: block; color: var(--text); font-weight: 600; font-size: 15px; line-height: 1.3; }
+  .project-nav li a[aria-current="page"] { background: var(--tag-bg); border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+  .project-nav li a[aria-current="page"] .name { color: var(--accent); }
+  .project-nav .role { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  @media (max-width: 900px) {
+    .project-layout { grid-template-columns: 1fr; gap: 32px; }
+    .project-nav { position: static; max-height: none; }
+  }
+</style>

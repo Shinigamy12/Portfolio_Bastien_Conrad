@@ -1,0 +1,35 @@
+---
+import { LANGS, t } from "../i18n/ui";
+import type { Lang } from "../i18n/ui";
+const { lang, altPath } = Astro.props as { lang: Lang; altPath: string };
+---
+<a class="brand" href={`/${lang}/`}>Bastien Conrad</a>
+<div class="tools">
+  <span class="lang">
+    {LANGS.map((l, i) => (
+      <>
+        {i > 0 && " | "}
+        {l === lang ? <b aria-current="true">{l.toUpperCase()}</b> : <a href={altPath} hreflang={l} lang={l}>{l.toUpperCase()}</a>}
+      </>
+    ))}
+  </span>
+  <button class="theme-toggle" type="button" aria-label={t(lang, "themeToggle")} title={t(lang, "themeToggle")} data-theme-toggle>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.2 2.8l2.1 2.1-1.4 1.4-2.1-2.1zM17.7 18.1l2.1 2.1-1.4 1.4-2.1-2.1zM2.8 19.8l2.1-2.1 1.4 1.4-2.1 2.1zM18.1 6.3l2.1-2.1 1.4 1.4-2.1 2.1z"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg>
+  </button>
+</div>
+<nav aria-label="Navigation">
+  <a href={`/${lang}/#profil`}>{t(lang, "navProfile")}</a>
+  <a href={`/${lang}/#projets`}>{t(lang, "navProjects")}</a>
+  <a href={`/${lang}/#experiences`}>{t(lang, "navExperiences")}</a>
+  <a href={`/${lang}/#formation`}>{t(lang, "navEducation")}</a>
+  <a href={`/${lang}/#competences`}>{t(lang, "navSkills")}</a>
+</nav>
+<script>
+  for (const b of document.querySelectorAll("[data-theme-toggle]"))
+    b.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch {}
+    });
+</script>

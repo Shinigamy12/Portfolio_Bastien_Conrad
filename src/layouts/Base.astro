@@ -1,0 +1,161 @@
+---
+import type { Lang } from "../i18n/ui";
+import { SITE_URL } from "../config";
+import SiteNav from "../components/SiteNav.astro";
+const { lang, title, description, altPath } = Astro.props as {
+  lang: Lang; title: string; description: string; altPath: string;
+};
+// Accueil : présentation fixe à gauche, contenu qui défile à droite.
+const split = Astro.slots.has("side");
+const other: Lang = lang === "fr" ? "en" : "fr";
+const abs = (p: string) => new URL(p, SITE_URL).href;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" hreflang={lang} href={abs(Astro.url.pathname)} />
+    <link rel="alternate" hreflang={other} href={abs(altPath)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(Astro.url.pathname)} />
+    <meta property="og:image" content={abs(`/og-${lang}.png`)} />
+    <meta property="og:locale" content={lang === "fr" ? "fr_FR" : "en_GB"} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Thème sombre par défaut ; le choix du visiteur est mémorisé. Appliqué avant l'affichage pour éviter un flash.
+      try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark"; }
+      catch { document.documentElement.dataset.theme = "dark"; }
+    </script>
+  </head>
+  <body>
+    {split ? (
+      <div class="split">
+        <aside class="side">
+          <div class="top"><SiteNav lang={lang} altPath={altPath} /></div>
+          <slot name="side" />
+        </aside>
+        <main class="main"><slot /></main>
+      </div>
+    ) : (
+      <>
+        <header class="wrap top"><SiteNav lang={lang} altPath={altPath} /></header>
+        <main class="wrap"><slot /></main>
+      </>
+    )}
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    --accent: #2f6fdb; --btn: #2f6fdb; --bg: #fff; --text: #1a1a1a; --lead: #444; --muted: #555;
+    --line: #e3e3e3; --border: #ccc; --ghost: #333; --tag-bg: #eef3fc; --tag-text: #1e3a5f; --card-hover: #f7f9fe;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --accent: #7aa7f7; --bg: #0f1724; --text: #e6e9ef; --lead: #c3cad5; --muted: #9aa4b2;
+    --line: #253145; --border: #3a475c; --ghost: #d5dae2; --tag-bg: #1b2940; --tag-text: #c9d8f2; --card-hover: #152036;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  /* Nom + langue/thème sur la 1re ligne, liens sur la 2e : rien ne bouge quand la langue change. */
+  .top { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 16px; padding-top: 20px; padding-bottom: 20px; }
+  .top nav { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; font-size: 15px; color: var(--muted); }
+  .top nav a { color: var(--muted); text-decoration: none; }
+  .top nav a:hover { color: var(--accent); }
+  .brand { font-weight: 700; color: var(--text); text-decoration: none; }
+  .lang b { color: var(--text); }
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  .hero { padding: 32px 0 40px; }
+  h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 20px; }
+  .tools { display: flex; align-items: center; gap: 14px; font-size: 15px; color: var(--muted); }
+  .tools a { color: var(--muted); text-decoration: none; }
+  .tools a:hover { color: var(--accent); }
+  .photo { display: block; width: 140px; height: 140px; border-radius: 16px; object-fit: cover; margin: 0 0 20px; }
+  .profile { font-size: 17px; line-height: 1.65; margin: 0; max-width: 680px; }
+  .skills { display: grid; gap: 18px; }
+  .skills h3 { margin: 0 0 8px; font-size: 15px; }
+  .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { background: var(--tag-bg); color: var(--tag-text); border-radius: 6px; padding: 4px 10px; font-size: 14px; }
+  .icon { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border: 1px solid var(--border); border-radius: 8px; color: var(--ghost); }
+  .icon:hover { color: var(--accent); border-color: var(--accent); }
+  .icon svg { width: 22px; height: 22px; fill: currentColor; }
+  .exp .school { color: var(--text); }
+  .bullets { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .kicker { font-size: 14px; color: var(--accent); font-weight: 600; letter-spacing: .06em; margin: 0; }
+  h1 { font-size: 44px; line-height: 1.15; margin: 14px 0 18px; }
+  .lead { font-size: 18px; color: var(--lead); max-width: 640px; margin: 0 0 28px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 8px; font-size: 16px; text-decoration: none; border: 1px solid var(--accent); }
+  .btn.primary { background: var(--btn); border-color: var(--btn); color: #fff; }
+  .btn.secondary { color: var(--accent); }
+  .btn.ghost { border-color: var(--border); color: var(--ghost); }
+  .roles { display: flex; gap: 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+  .roles > div { flex: 1; }
+  .roles b { display: block; font-size: 18px; color: var(--text); }
+  /* Cartes de même hauteur : la grille reste identique en FR et en EN. */
+  .grid { display: grid; gap: 16px; grid-auto-rows: 1fr; }
+  .grid.featured { grid-template-columns: repeat(2, 1fr); }
+  .grid.compact { grid-template-columns: repeat(3, 1fr); }
+  /* Carte entièrement cliquable : le lien du titre couvre toute la carte. */
+  .card { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 20px; font-size: 15px; transition: border-color .15s, box-shadow .15s, background-color .15s; }
+  .card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+  .card:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--card-hover); }
+  .card:active { box-shadow: 0 0 0 3px var(--accent); }
+  .card h3 a:focus-visible { outline: none; }
+  .card:focus-within { box-shadow: 0 0 0 3px var(--accent); border-color: var(--accent); }
+  .card:hover h3 a { color: var(--accent); }
+  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: none; color: var(--ghost); cursor: pointer; }
+  .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+  .theme-toggle svg { width: 16px; height: 16px; fill: currentColor; }
+  :root[data-theme="dark"] .theme-toggle .moon, :root:not([data-theme="dark"]) .theme-toggle .sun { display: none; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+  .card h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; }
+  .card h3 a { color: var(--text); text-decoration: none; }
+  .card p { margin: 0 0 8px; }
+  .card .role { font-weight: 600; color: var(--accent); }
+  .muted { color: var(--muted); font-size: 14px; }
+  .more { font-size: 14px; }
+  .exp { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; }
+  .exp h3 { margin: 0; font-size: 17px; }
+  .exp p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+  /* Accueil en deux colonnes : présentation fixe à gauche, le reste défile. */
+  .split { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .side .top { padding-left: 0; padding-right: 0; }
+  @media (min-width: 1024px) {
+    .split { display: grid; grid-template-columns: 5fr 6fr; gap: 72px; }
+    .side { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; padding-bottom: 32px; }
+    .side .hero { margin: 8px 0 auto; padding: 0 0 8px; }
+    .side .kicker { font-size: 13px; letter-spacing: .03em; white-space: nowrap; }
+    .side h1 { font-size: 36px; margin: 10px 0 14px; }
+    .side .lead { margin-bottom: 22px; }
+    .side .photo { width: 160px; height: 160px; border-radius: 18px; margin-bottom: 16px; }
+    .side .roles { flex-direction: column; gap: 12px; margin-top: 24px; }
+    .main > section:first-child { border-top: 0; padding-top: 72px; }
+    .main .grid.compact { grid-template-columns: 1fr; }
+  }
+  /* Écrans de portable peu hauts : la présentation doit tenir sans défiler. */
+  @media (min-width: 1024px) and (max-height: 820px) {
+    .side .top { padding-top: 14px; padding-bottom: 10px; }
+    .side .hero { margin-top: 8px; }
+    .side .photo { width: 96px; height: 96px; border-radius: 12px; margin-bottom: 10px; }
+    .side h1 { font-size: 30px; margin: 8px 0 10px; }
+    .side .lead { font-size: 16px; margin-bottom: 16px; }
+    .side .roles { margin-top: 16px; padding-top: 12px; gap: 6px; font-size: 14px; }
+    .side .roles b { font-size: 16px; }
+  }
+  @media (max-width: 720px) {
+    h1 { font-size: 32px; }
+    .grid.featured, .grid.compact { grid-template-columns: 1fr; }
+    .roles { flex-direction: column; gap: 16px; }
+    .wrap { padding: 0 16px; }
+  }
+</style>

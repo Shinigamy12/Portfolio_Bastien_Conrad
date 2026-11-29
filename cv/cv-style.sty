@@ -1,0 +1,94 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cv-style}
+
+% Mise en page inspirée du CV Air France de Bastien : bandeau latéral bleu nuit à gauche,
+% étiquettes pour les compétences, titres de section soulignés d'un filet bleu.
+\RequirePackage[a4paper,left=0.75cm,right=1cm,top=1cm,bottom=0.8cm]{geometry}
+\RequirePackage{fontspec}
+\setmainfont{Inter}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,
+  ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\RequirePackage{xcolor}
+\RequirePackage{paracol}
+\RequirePackage{enumitem}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage[hidelinks]{hyperref}
+
+% Coordonnées : définies ici et nulle part ailleurs.
+\newcommand{\cvemail}{bastien.conrad@epfedu.fr}
+\newcommand{\cvlinkedinid}{bastien-conrad-b5a148318}
+\newcommand{\cvlinkedin}{linkedin.com/in/\cvlinkedinid}
+\newcommand{\cvgithub}{github.com/Shinigamy12}
+\newcommand{\cvportfolio}{shinigamy12.github.io}
+
+\definecolor{accent}{HTML}{2f6fdb}
+\definecolor{navy}{HTML}{1e3a5f}
+\definecolor{tagbg}{HTML}{36537a}
+\definecolor{sidemuted}{HTML}{aebdd2}
+\definecolor{muted}{HTML}{5f6670}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.08}
+% Espace simple après la ponctuation, même en anglais (polyglossia la double au début du document).
+\AddToHook{begindocument/end}{\frenchspacing}
+\setlength{\emergencystretch}{1em}
+\setlist{nosep,leftmargin=1em,label={\color{accent}\raisebox{0.15ex}{\scriptsize\textbullet}},topsep=2pt}
+
+% Bandeau latéral sur toute la hauteur de la page.
+\newlength{\cvsidewidth}\setlength{\cvsidewidth}{6.72cm}
+\AddToHook{shipout/background}{\put(0pt,-\paperheight){\color{navy}\rule{\cvsidewidth}{\paperheight}}}
+% Colonne latérale (gauche, 5,37 cm) puis principale ; l'écart couvre la marge intérieure du bandeau.
+\columnratio{0.3}
+\setlength{\columnsep}{1.35cm}
+
+% ---- Colonne principale ----
+
+% En-tête : nom, titre, ligne de recherche.
+\newcommand{\cvheader}[2]{%
+  {\fontsize{25}{29}\selectfont\bfseries\color{navy}Bastien Conrad}\par\smallskip
+  {\color{accent}\bfseries\MakeUppercase{#1}}\par\smallskip
+  {\color{muted}\raggedright#2\par}}
+
+% Section : capitales espacées, filet bleu.
+\newcommand{\cvsection}[1]{%
+  \par\medskip\vspace{2pt}{\large\color{navy}\bfseries\addfontfeatures{LetterSpace=6}\MakeUppercase{#1}}\par
+  \vspace{2pt}{\color{accent}\hrule height 0.8pt}\vspace{5pt}}
+
+% Projet ou expérience : {titre}{rôle}{date}{détails}. Rôle et détails sur une ligne bleue.
+\newcommand{\cvitem}[4]{%
+  \par\smallskip{\normalsize\bfseries\color{navy}#1}\hfill{\footnotesize\color{muted}#3}\par\vspace{1pt}
+  \ifx&#2#4&\else{\footnotesize\bfseries\color{accent}#2\ifx&#2&\else\ifx&#4&\else\ · \fi\fi#4}\par\fi}
+
+% ---- Colonne latérale ----
+
+\newcommand{\cvside}[1]{%
+  \par\bigskip{\normalsize\bfseries\addfontfeatures{LetterSpace=6}\MakeUppercase{#1}}\par
+  \vspace{2pt}{\color{sidemuted}\hrule height 0.5pt}\vspace{5pt}}
+
+% Libellé discret (« E-mail », « Outils »…).
+\newcommand{\cvlabel}[1]{{\footnotesize\color{sidemuted}#1}\par\vspace{1pt}}
+
+% Étiquettes : {\cvtags \cvtag{A}\cvtag{B}}
+\newcommand{\cvtag}[1]{\tikz[baseline=(t.base)]\node[fill=tagbg,rounded corners=1.5pt,inner xsep=3.5pt,
+  inner ysep=2.5pt,text height=1.5ex,text depth=0.35ex,font=\footnotesize](t){#1};\hskip 2pt\relax}
+\newcommand{\cvtags}{\par\linespread{1.75}\selectfont\raggedright\hfuzz=3pt}
+
+\newcommand{\cvcontact}[2]{%
+  \cvlabel{E-mail}\href{mailto:\cvemail}{\cvemail}\par\smallskip
+  \cvlabel{#1}#2\par\smallskip
+  \cvlabel{LinkedIn}\href{https://www.\cvlinkedin}{linkedin.com/in/\allowbreak\cvlinkedinid}\par\smallskip
+  \cvlabel{GitHub}\href{https://\cvgithub}{\cvgithub}\par\smallskip
+  \cvlabel{Portfolio}\href{https://\cvportfolio}{\cvportfolio}\par}
+
+\newcommand{\cvphoto}{%
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{scope}
+      \clip (3.206,4.004) circle (2.1);
+      \node[anchor=south west,inner sep=0] {\includegraphics[width=6.16cm]{photo.jpg}};
+    \end{scope}
+    \draw[sidemuted,line width=0.8pt] (3.206,4.004) circle (2.1);
+  \end{tikzpicture}
+  \end{center}\vspace{-14pt}}
