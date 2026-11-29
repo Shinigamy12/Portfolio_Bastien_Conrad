@@ -1,15 +1,16 @@
 ---
+import { url } from "../config";
 ---
 <!doctype html>
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <title>404 — Bastien Conrad</title>
   </head>
   <body style="font-family: system-ui, sans-serif; max-width: 640px; margin: 15vh auto; padding: 0 24px; line-height: 1.5">
-    <p>Page introuvable. <a href="/fr/" style="color:#2f6fdb">Retour à l'accueil</a></p>
-    <p>Page not found. <a href="/en/" style="color:#2f6fdb">Back to the home page</a></p>
+    <p>Page introuvable. <a href={url("/fr/")} style="color:#2f6fdb">Retour à l'accueil</a></p>
+    <p>Page not found. <a href={url("/en/")} style="color:#2f6fdb">Back to the home page</a></p>
   </body>
 </html>

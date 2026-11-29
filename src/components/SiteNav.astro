@@ -1,9 +1,10 @@
 ---
 import { LANGS, t } from "../i18n/ui";
+import { url } from "../config";
 import type { Lang } from "../i18n/ui";
 const { lang, altPath } = Astro.props as { lang: Lang; altPath: string };
 ---
-<a class="brand" href={`/${lang}/`}>Bastien Conrad</a>
+<a class="brand" href={url(`/${lang}/`)}>Bastien Conrad</a>
 <div class="tools">
   <span class="lang">
     {LANGS.map((l, i) => (
@@ -19,11 +20,11 @@ const { lang, altPath } = Astro.props as { lang: Lang; altPath: string };
   </button>
 </div>
 <nav aria-label="Navigation">
-  <a href={`/${lang}/#profil`}>{t(lang, "navProfile")}</a>
-  <a href={`/${lang}/#projets`}>{t(lang, "navProjects")}</a>
-  <a href={`/${lang}/#experiences`}>{t(lang, "navExperiences")}</a>
-  <a href={`/${lang}/#formation`}>{t(lang, "navEducation")}</a>
-  <a href={`/${lang}/#competences`}>{t(lang, "navSkills")}</a>
+  <a href={url(`/${lang}/#profil`)}>{t(lang, "navProfile")}</a>
+  <a href={url(`/${lang}/#projets`)}>{t(lang, "navProjects")}</a>
+  <a href={url(`/${lang}/#experiences`)}>{t(lang, "navExperiences")}</a>
+  <a href={url(`/${lang}/#formation`)}>{t(lang, "navEducation")}</a>
+  <a href={url(`/${lang}/#competences`)}>{t(lang, "navSkills")}</a>
 </nav>
 <script>
   for (const b of document.querySelectorAll("[data-theme-toggle]"))

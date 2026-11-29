@@ -1,6 +1,6 @@
 ---
 import type { Lang } from "../i18n/ui";
-import { SITE_URL } from "../config";
+import { SITE_URL, url } from "../config";
 import SiteNav from "../components/SiteNav.astro";
 const { lang, title, description, altPath } = Astro.props as {
   lang: Lang; title: string; description: string; altPath: string;
@@ -22,9 +22,9 @@ const abs = (p: string) => new URL(p, SITE_URL).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={abs(Astro.url.pathname)} />
-    <meta property="og:image" content={abs(`/og-${lang}.png`)} />
+    <meta property="og:image" content={abs(url(`/og-${lang}.png`))} />
     <meta property="og:locale" content={lang === "fr" ? "fr_FR" : "en_GB"} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>

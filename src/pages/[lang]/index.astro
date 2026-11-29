@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
+import { url } from "../../config";
 import photo from "../../assets/photo.jpg";
 import ContactButtons from "../../components/ContactButtons.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
@@ -20,7 +21,7 @@ const all = (await getCollection("projects"))
 const featured = all.filter((p) => p.data.featured);
 const others = all.filter((p) => !p.data.featured);
 ---
-<Base lang={lang} title={t(lang, "siteTitle")} description={t(lang, "siteDescription")} altPath={`/${lang === "fr" ? "en" : "fr"}/`}>
+<Base lang={lang} title={t(lang, "siteTitle")} description={t(lang, "siteDescription")} altPath={url(`/${lang === "fr" ? "en" : "fr"}/`)}>
   <div slot="side" class="hero">
     <Image src={photo} alt="Bastien Conrad" width={336} class="photo" loading="eager" />
     <p class="kicker">{t(lang, "kicker")}</p>

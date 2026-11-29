@@ -1,8 +1,9 @@
 import { defineConfig } from "astro/config";
-import { SITE_URL } from "./src/config.ts";
+import { SITE_URL, BASE } from "./src/config.ts";
 
 export default defineConfig({
   site: SITE_URL,
+  base: BASE,
   trailingSlash: "always",
   i18n: {
     locales: ["fr", "en"],

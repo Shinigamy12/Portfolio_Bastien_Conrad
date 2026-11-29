@@ -1,3 +1,4 @@
+import { url } from "../config";
 export type Lang = "fr" | "en";
 export const LANGS: Lang[] = ["fr", "en"];
 
@@ -91,4 +92,4 @@ export type UiKey = keyof (typeof ui)["fr"];
 export const t = (lang: Lang, key: UiKey): string => ui[lang][key];
 
 export const projectsBase = (lang: Lang): string =>
-  lang === "fr" ? "/fr/projets" : "/en/projects";
+  url(lang === "fr" ? "/fr/projets" : "/en/projects");

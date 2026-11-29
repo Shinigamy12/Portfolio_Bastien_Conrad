@@ -98,7 +98,7 @@ Les sections vides n'apparaissent pas. Les projets phares sont longs, les autres
 - **Email :** bastien.conrad@epfedu.fr. Le bouton « Me contacter » est un simple lien `mailto:`.
 - **LinkedIn :** https://www.linkedin.com/in/bastien-conrad-b5a148318
 - **GitHub :** https://github.com/Shinigamy12
-- **Hébergement :** GitHub Pages, sur le site utilisateur. Le dépôt s'appelle `Shinigamy12.github.io`, et le site est servi à la racine `https://shinigamy12.github.io/`, sans `base`. Il n'y a pas de domaine personnalisé. La publication passe par le workflow GitHub Actions officiel d'Astro : un push sur `main` met le site en ligne.
+- **Hébergement :** GitHub Pages, en site de projet. Le dépôt s'appelle `Portfolio_Bastien_Conrad`, et le site est servi sous `https://shinigamy12.github.io/Portfolio_Bastien_Conrad/` (`base` d'Astro). La racine `https://shinigamy12.github.io/` ne sert rien. Il n'y a pas de domaine personnalisé. La publication passe par le workflow GitHub Actions officiel d'Astro : un push sur `main` met le site en ligne.
 - **Redirection de `/` :** côté client uniquement, puisque GitHub Pages ne permet pas de redirection serveur.
 
 ### CV (nouveau livrable)

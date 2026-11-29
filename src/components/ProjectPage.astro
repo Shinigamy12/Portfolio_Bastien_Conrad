@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import ContactButtons from "./ContactButtons.astro";
 import { projectsBase, t } from "../i18n/ui";
+import { url } from "../config";
 import type { Lang } from "../i18n/ui";
 const { lang, slug } = Astro.props as { lang: Lang; slug: string };
 const all = (await getCollection("projects"))
@@ -26,7 +27,7 @@ const other: Lang = lang === "fr" ? "en" : "fr";
     {github && <p><a class="more" href={github} rel="noopener">{t(lang, "viewOnGithub")}</a></p>}
   </article>
   <aside class="project-nav" aria-label={t(lang, "navProjects")}>
-    <a class="btn secondary back" href={`/${lang}/#projets`}>{t(lang, "allProjects")}</a>
+    <a class="btn secondary back" href={url(`/${lang}/#projets`)}>{t(lang, "allProjects")}</a>
     <h2>{t(lang, "navProjects")}</h2>
     <ul>
       {all.map((p) => (

@@ -1,6 +1,6 @@
 # Portfolio de Bastien Conrad
 
-Site bilingue (FR/EN) en Astro, publié sur GitHub Pages : https://shinigamy12.github.io/
+Site bilingue (FR/EN) en Astro, publié sur GitHub Pages : https://shinigamy12.github.io/Portfolio_Bastien_Conrad/
 
 ## Commandes
 
