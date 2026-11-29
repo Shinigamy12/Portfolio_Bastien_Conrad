@@ -178,3 +178,13 @@ test("aucun lien interne sans la base /Portfolio_Bastien_Conrad", () => {
     assert.deepEqual(bad, [], f);
   }
 });
+
+test("e-mail affiché à gauche et en fin de page", () => {
+  for (const l of ["fr", "en"]) {
+    const h = home(l);
+    const side = h.slice(h.indexOf('class="side"'), h.indexOf('class="main"'));
+    assert.match(side, />bastien\.conrad@epfedu\.fr</, l);
+    const end = h.slice(h.indexOf('class="end"'));
+    assert.match(end, /href="mailto:bastien\.conrad@epfedu\.fr"[^>]*>bastien\.conrad@epfedu\.fr</, l);
+  }
+});

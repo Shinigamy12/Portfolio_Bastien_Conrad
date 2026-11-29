@@ -94,13 +94,31 @@ const abs = (p: string) => new URL(p, SITE_URL).href;
   h1 { font-size: 44px; line-height: 1.15; margin: 14px 0 18px; }
   .lead { font-size: 18px; color: var(--lead); max-width: 640px; margin: 0 0 28px; }
   .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; padding: 12px 20px; border-radius: 8px; font-size: 16px; text-decoration: none; border: 1px solid var(--accent); }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 8px; font-size: 16px; text-decoration: none; border: 1px solid var(--accent); transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s, transform .15s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px -6px var(--accent); }
+  .btn:active { transform: translateY(0); box-shadow: none; }
+  .btn:focus-visible, .icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .btn.primary { background: var(--btn); border-color: var(--btn); color: #fff; }
+  .btn.primary:hover { background: #2559b8; border-color: #2559b8; }
   .btn.secondary { color: var(--accent); }
+  .btn.secondary:hover { background: var(--accent); color: var(--bg); }
   .btn.ghost { border-color: var(--border); color: var(--ghost); }
-  .roles { display: flex; gap: 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
-  .roles > div { flex: 1; }
-  .roles b { display: block; font-size: 18px; color: var(--text); }
+  .roles { display: flex; gap: 16px; margin-top: 32px; font-size: 15px; color: var(--muted); }
+  .roles > div { flex: 1; padding: 10px 14px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--tag-bg); }
+  .roles b { display: block; font-size: 16px; color: var(--tag-text); letter-spacing: .01em; }
+  .mail { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+  .mail a { text-decoration: none; }
+  .mail a:hover { text-decoration: underline; }
+  .focus { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0 0; max-width: 680px; }
+  .focus > div { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .focus h3 { margin: 0 0 6px; font-size: 15px; color: var(--accent); }
+  .focus p { margin: 0; font-size: 15px; color: var(--lead); }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0 0; max-width: 680px; }
+  .facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .facts dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; }
+  .end p { margin: 0 0 12px; color: var(--lead); }
+  .end-mail { font-size: 22px; font-weight: 600; text-decoration: none; }
+  .end-mail:hover { text-decoration: underline; }
   /* Cartes de même hauteur : la grille reste identique en FR et en EN. */
   .grid { display: grid; gap: 16px; grid-auto-rows: 1fr; }
   .grid.featured { grid-template-columns: repeat(2, 1fr); }
@@ -138,7 +156,7 @@ const abs = (p: string) => new URL(p, SITE_URL).href;
     .side h1 { font-size: 36px; margin: 10px 0 14px; }
     .side .lead { margin-bottom: 22px; }
     .side .photo { width: 160px; height: 160px; border-radius: 18px; margin-bottom: 16px; }
-    .side .roles { flex-direction: column; gap: 12px; margin-top: 24px; }
+    .side .roles { flex-direction: column; gap: 8px; margin-top: 20px; }
     .main > section:first-child { border-top: 0; padding-top: 72px; }
     .main .grid.compact { grid-template-columns: 1fr; }
   }
@@ -149,13 +167,16 @@ const abs = (p: string) => new URL(p, SITE_URL).href;
     .side .photo { width: 96px; height: 96px; border-radius: 12px; margin-bottom: 10px; }
     .side h1 { font-size: 30px; margin: 8px 0 10px; }
     .side .lead { font-size: 16px; margin-bottom: 16px; }
-    .side .roles { margin-top: 16px; padding-top: 12px; gap: 6px; font-size: 14px; }
-    .side .roles b { font-size: 16px; }
+    .side .roles { margin-top: 12px; gap: 6px; font-size: 14px; }
+    .side .roles > div { padding: 6px 12px; }
+    .side .roles b { font-size: 15px; }
+    .side .mail { margin-top: 10px; font-size: 14px; }
   }
   @media (max-width: 720px) {
     h1 { font-size: 32px; }
     .grid.featured, .grid.compact { grid-template-columns: 1fr; }
-    .roles { flex-direction: column; gap: 16px; }
+    .roles { flex-direction: column; gap: 10px; }
+    .focus, .facts { grid-template-columns: 1fr; }
     .wrap { padding: 0 16px; }
   }
 </style>
