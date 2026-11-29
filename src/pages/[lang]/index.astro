@@ -37,7 +37,12 @@ const others = all.filter((p) => !p.data.featured);
   </div>
   <section id="profil">
     <h2>{t(lang, "profile")}</h2>
-    <p class="profile">{t(lang, "profileText")}</p>
+    <div class="profile">
+      <p>{t(lang, "profileText")}</p>
+      <p><strong>{t(lang, "profilePm")}</strong> {t(lang, "profilePmText")}</p>
+      <p><strong>{t(lang, "profileTech")}</strong> {t(lang, "profileTechText")}</p>
+      <p><strong>{t(lang, "profilePo")}</strong> {t(lang, "profilePoText")}</p>
+    </div>
     <dl class="facts">
       <div><dt>{t(lang, "factSearch")}</dt><dd>{t(lang, "factSearchText")}</dd></div>
       <div><dt>{t(lang, "factWhen")}</dt><dd>{t(lang, "factWhenText")}</dd></div>

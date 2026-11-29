@@ -55,7 +55,7 @@ test("aperçus de lien accueil", () => {
 });
 
 test("projets phares dans l'ordre", () => {
-  const h = home("fr");
+  const h = home("fr").slice(home("fr").indexOf('id="projets"'));
   const i = ["Tower defense", "SkinomiX", "EPF Core", "Outil de veille"].map((s) => h.indexOf(s));
   assert.ok(i[0] >= 0 && i[0] < i[1] && i[1] < i[2] && i[2] < i[3], i.join());
 });

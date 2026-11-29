@@ -81,6 +81,10 @@ const abs = (p: string) => new URL(p, SITE_URL).href;
   .tools a:hover { color: var(--accent); }
   .photo { display: block; width: 140px; height: 140px; border-radius: 16px; object-fit: cover; margin: 0 0 20px; }
   .profile { font-size: 17px; line-height: 1.65; margin: 0; max-width: 680px; }
+  .profile p { margin: 0 0 12px; }
+  .profile p:first-child { font-size: 18px; color: var(--text); }
+  .profile p + p { color: var(--lead); }
+  .profile strong { color: var(--accent); }
   .skills { display: grid; gap: 18px; }
   .skills h3 { margin: 0 0 8px; font-size: 15px; }
   .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
