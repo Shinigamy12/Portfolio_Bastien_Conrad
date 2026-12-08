@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
-const pdf = (l) => `public/cv/cv-${l}.pdf`;
+const pdf = (l) => `public/cv/CV_Bastien_Conrad_${l}.pdf`;
 const text = (l) => execFileSync("pdftotext", ["-enc", "UTF-8", pdf(l), "-"], { encoding: "utf8" });
 
 const pages = (l) => {
@@ -23,7 +23,7 @@ test("coordonnées sans téléphone", () => {
   for (const l of ["fr", "en"]) {
     const t = text(l);
     assert.ok(t.includes("bastien.conrad@epfedu.fr"), l);
-    assert.ok(t.includes("shinigamy12.github.io"), l);
+    for (const s of ["LinkedIn", "GitHub", "Portfolio"]) assert.ok(t.includes(s), `${l}: ${s}`);
     assert.doesNotMatch(t, /0[67]( ?\d{2}){4}/, l);
   }
 });
@@ -45,5 +45,5 @@ test("EN en anglais", () => {
 });
 
 test("CV présents dans dist", () => {
-  for (const l of ["fr", "en"]) assert.ok(existsSync(`dist/cv/cv-${l}.pdf`), l);
+  for (const l of ["fr", "en"]) assert.ok(existsSync(`dist/cv/CV_Bastien_Conrad_${l}.pdf`), l);
 });

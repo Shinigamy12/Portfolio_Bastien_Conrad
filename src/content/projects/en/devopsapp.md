@@ -14,6 +14,6 @@ order: 6
 
 Setting up a complete DevOps pipeline around an application: containerisation with Docker, continuous integration with GitHub Actions, then automated deployment with Ansible.
 
-## What I learned
+## Takeaways
 
-I understood the whole chain that leads from code to an application in production: build, test automatically, deploy. This is useful beyond development: knowing what slows down or makes a delivery more reliable also helps with planning a project.
+An overview of the whole chain that leads from code to an application in production: build, test automatically, deploy. This is useful beyond development: knowing what slows down or makes a delivery more reliable also helps with planning a project.

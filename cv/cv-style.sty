@@ -19,9 +19,7 @@
 \newcommand{\cvlinkedinid}{bastien-conrad-b5a148318}
 \newcommand{\cvlinkedin}{linkedin.com/in/\cvlinkedinid}
 \newcommand{\cvgithub}{github.com/Shinigamy12}
-% Portfolio : adresse du lien, puis texte affiché (coupable après le « / »).
 \newcommand{\cvportfoliourl}{https://shinigamy12.github.io/Portfolio_Bastien_Conrad/}
-\newcommand{\cvportfolio}{shinigamy12.github.io/\allowbreak Portfolio\_Bastien\_Conrad}
 
 \definecolor{accent}{HTML}{2f6fdb}
 \definecolor{navy}{HTML}{1e3a5f}
@@ -77,12 +75,13 @@
   inner ysep=2.5pt,text height=1.5ex,text depth=0.35ex,font=\footnotesize](t){#1};\hskip 2pt\relax}
 \newcommand{\cvtags}{\par\linespread{1.75}\selectfont\raggedright\hfuzz=3pt}
 
-\newcommand{\cvcontact}[2]{%
+% Liens : seul le nom est affiché, l'adresse est dans le lien cliquable.
+\newcommand{\cvlink}[2]{\href{#1}{#2\,{\color{sidemuted}\char"2197}}}
+% {libellé ville}{ville}{libellé liens}
+\newcommand{\cvcontact}[3]{%
   \cvlabel{E-mail}\href{mailto:\cvemail}{\cvemail}\par\smallskip
   \cvlabel{#1}#2\par\smallskip
-  \cvlabel{LinkedIn}\href{https://www.\cvlinkedin}{linkedin.com/in/\allowbreak\cvlinkedinid}\par\smallskip
-  \cvlabel{GitHub}\href{https://\cvgithub}{\cvgithub}\par\smallskip
-  \cvlabel{Portfolio}\href{\cvportfoliourl}{\cvportfolio}\par}
+  \cvlabel{#3}\cvlink{https://www.\cvlinkedin}{LinkedIn}\quad\cvlink{https://\cvgithub}{GitHub}\quad\cvlink{\cvportfoliourl}{Portfolio}\par}
 
 \newcommand{\cvphoto}{%
   \begin{center}

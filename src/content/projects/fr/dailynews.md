@@ -13,6 +13,6 @@ order: 7
 
 DailyNews est un agent en Python qui produit chaque jour une vidéo au format YouTube sur l'actualité du monde, du jeu vidéo et de l'IA. Il collecte les informations, les résume, puis génère la vidéo.
 
-## Ce que j'ai appris
+## Apports
 
-J'ai appris à intégrer l'IA générative dans un flux entièrement automatisé, et à enchaîner plusieurs étapes (collecte, résumé, production) sans intervention manuelle. C'est aussi un projet que j'ai mené seul, de l'idée au résultat, sans cadre imposé.
+Intégration de l'IA générative dans un flux entièrement automatisé, avec plusieurs étapes enchaînées (collecte, résumé, production) sans intervention manuelle. Un projet mené en autonomie, de l'idée au résultat, sans cadre imposé.

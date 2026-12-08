@@ -17,20 +17,20 @@ ongoing: true
 
 A 3D cartoon-style tower defense game for PC. Each turn chains a card draw, the placement of defences, then a wave of enemies.
 
-## My role
+## Role
 
-I was the project manager. I assigned tasks among the team members, organised the work in two-week sprints and tracked progress in Jira. I also developed the card and draw system.
+Project manager: assigning tasks among the team members, organising the work in two-week sprints and tracking progress in Jira. Development of the card and draw system alongside.
 
 ## The challenges
 
 Time was the main constraint: the project had to move forward alongside the other EPF projects of every team member. Planning therefore had to take everyone's real availability into account, not only the tasks to be done.
 
-## My decisions
+## The decisions
 
 - Assign each task to the most suitable person, based on their skills and workload.
 - Organise and prioritise tasks so as to deliver first what makes the game playable.
-- Deliberately limit creative ideas to meet the deadlines. The team had more wishes than time, and it was up to me to decide.
+- Deliberately limit creative ideas to meet the deadlines. The team had more wishes than time, and a call had to be made.
 
-## What I'm learning
+## Takeaways
 
-Managing a project is mostly about managing available time. I learned to distribute work according to each person's strengths, to prioritise, and to say no to good ideas when they put the schedule at risk. I also learned to wear two hats, project manager and developer, and to discover a new engine and a new language during the project.
+Managing a project is mostly about managing available time: distributing work according to each person's strengths, prioritising, and saying no to good ideas when they put the schedule at risk. The project also means wearing two hats, project manager and developer, while discovering a new engine and a new language.

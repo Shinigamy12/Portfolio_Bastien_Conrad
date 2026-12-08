@@ -16,10 +16,10 @@ order: 3
 
 EPF Core is an information system meant to replace several services that EPF currently pays external providers for, by bringing them together in a single application.
 
-## My role
+## Role
 
-I developed the module for registrations outside Parcoursup: the application form, the storage of the documents uploaded by applicants and the automatic sending of e-mails from the application. I was not the project manager, but I helped a lot with organising the team's sprints.
+Development of the module for registrations outside Parcoursup: the application form, the storage of the documents uploaded by applicants and the automatic sending of e-mails from the application. Not the project manager, but closely involved in organising the team's sprints.
 
-## What I learned
+## Takeaways
 
-I learned to build a complete user journey on the application side: a form that validates data, reliable storage of attachments and e-mails sent at the right time. I also learned to develop a module that fits into a larger application shared with four other developers, following an Agile/Scrum method.
+Building a complete user journey on the application side: a form that validates data, reliable storage of attachments and e-mails sent at the right time. Developing a module that fits into a larger application shared with four other developers, following an Agile/Scrum method.

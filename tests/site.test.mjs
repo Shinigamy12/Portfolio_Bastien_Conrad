@@ -33,7 +33,7 @@ test("accueil FR : message et rôles", () => {
 
 test("CV de la bonne langue", () => {
   for (const l of ["fr", "en"])
-    assert.match(home(l), new RegExp(`<a[^>]*data-cv-primary[^>]*href="/Portfolio_Bastien_Conrad/cv/cv-${l}\.pdf"`));
+    assert.match(home(l), new RegExp(`<a[^>]*data-cv-primary[^>]*href="/Portfolio_Bastien_Conrad/cv/CV_Bastien_Conrad_${l}\.pdf"`));
 });
 
 test("contacts", () => {
@@ -84,7 +84,7 @@ test("GitHub seulement si présent", () => {
 
 test("SkinomiX en cours", () => {
   const s = page("fr", "skinomix");
-  assert.ok(/Ce que j['’]apprends/.test(s));
+  assert.ok(s.includes(">Apports</h2>"));
   assert.ok(s.includes("En cours"));
 });
 
