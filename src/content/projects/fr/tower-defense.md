@@ -17,20 +17,20 @@ ongoing: true
 
 Un tower defense en 3D au rendu cartoon, sur PC. Chaque tour de jeu enchaîne un tirage de cartes, la pose de défenses, puis une vague d'ennemis.
 
-## Mon rôle
+## Rôle
 
-J'étais chef de projet. J'ai réparti les tâches entre les membres de l'équipe, organisé le travail en sprints de deux semaines et suivi l'avancement dans Jira. J'ai aussi développé le système de cartes et de tirage.
+Chef de projet : répartition des tâches entre les membres de l'équipe, organisation du travail en sprints de deux semaines et suivi de l'avancement dans Jira. Développement du système de cartes et de tirage en parallèle.
 
 ## Les difficultés
 
-Le temps était la principale contrainte : le projet devait avancer en parallèle des autres projets de l'EPF, pour chacun des membres de l'équipe. Il fallait donc planifier en tenant compte de la disponibilité réelle de chacun, pas seulement des tâches à faire.
+Le temps était la principale contrainte : le projet devait avancer en parallèle des autres projets de l'EPF, pour chacun des membres de l'équipe. La planification devait donc tenir compte de la disponibilité réelle de chacun, pas seulement des tâches à faire.
 
-## Mes décisions
+## Les décisions
 
 - Attribuer chaque tâche à la personne la plus adaptée, en fonction de ses compétences et de sa charge.
 - Organiser et prioriser les tâches pour livrer d'abord ce qui rend le jeu jouable.
-- Limiter volontairement les idées créatives pour tenir les délais. L'équipe avait plus d'envies que de temps, et c'était à moi de trancher.
+- Limiter volontairement les idées créatives pour tenir les délais. L'équipe avait plus d'envies que de temps, et il fallait trancher.
 
-## Ce que j'apprends
+## Apports
 
-Gérer un projet, c'est surtout gérer du temps disponible. J'ai appris à répartir le travail selon les forces de chacun, à prioriser, et à dire non à de bonnes idées quand elles mettaient le planning en danger. J'ai aussi appris à porter deux casquettes, chef de projet et développeur, et à découvrir un nouveau moteur et un nouveau langage pendant le projet.
+Gérer un projet, c'est surtout gérer du temps disponible : répartir le travail selon les forces de chacun, prioriser, et savoir dire non à de bonnes idées quand elles mettent le planning en danger. Le projet demande aussi de porter deux casquettes, chef de projet et développeur, tout en découvrant un nouveau moteur et un nouveau langage.

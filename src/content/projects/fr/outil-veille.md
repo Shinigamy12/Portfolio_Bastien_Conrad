@@ -1,7 +1,7 @@
 ---
 title: "Outil de veille et de candidature — Conception d'un outil personnel"
 role: "Product owner · projet personnel"
-summary: "Un outil sur mesure qui suit les offres de stage et mes candidatures."
+summary: "Un outil sur mesure qui suit les offres de stage et les candidatures."
 context: "Projet personnel · conçu avec l'aide d'une IA"
 year: "2026"
 tech: []
@@ -11,12 +11,12 @@ order: 4
 
 ## Le projet
 
-Pour ma recherche de stage, j'ai conçu un outil de suivi sur mesure. Deux fois par semaine, une veille automatique rassemble les offres qui correspondent à mes critères. Pour chaque offre, l'outil m'aide à adapter mon CV et ma lettre de motivation, puis suit l'état de mes candidatures et mes derniers échanges avec chaque entreprise.
+Un outil de suivi sur mesure, conçu pour la recherche de stage. Deux fois par semaine, une veille automatique rassemble les offres qui correspondent aux critères définis. Pour chaque offre, l'outil aide à adapter le CV et la lettre de motivation, puis suit l'état des candidatures et les derniers échanges avec chaque entreprise.
 
-## Mon rôle
+## Rôle
 
-J'ai défini le besoin et les règles : quelles offres garder ou écarter, comment adapter un CV sans exagérer mes compétences, ce que je dois toujours valider moi-même avant un envoi. J'ai ensuite fait évoluer l'outil à l'usage, fonctionnalité par fonctionnalité. Le code a été écrit par une IA, à partir de mes spécifications.
+Définition du besoin et des règles : quelles offres garder ou écarter, comment adapter un CV sans exagérer les compétences, ce qui doit toujours être validé à la main avant un envoi. L'outil a ensuite évolué à l'usage, fonctionnalité par fonctionnalité. Le code a été écrit par une IA, à partir de ces spécifications.
 
-## Ce que j'ai appris
+## Apports
 
-Ce projet m'a appris à travailler comme un product owner : formuler un besoin précis, fixer des règles claires, tester, puis corriger ce qui ne convient pas. J'ai aussi appris à utiliser l'IA comme un outil de production, en gardant toujours la main sur les décisions.
+Une pratique concrète du rôle de product owner : formuler un besoin précis, fixer des règles claires, tester, puis corriger ce qui ne convient pas. L'IA y sert d'outil de production, les décisions restant toujours humaines.

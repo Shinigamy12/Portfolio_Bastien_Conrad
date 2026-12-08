@@ -14,6 +14,6 @@ order: 6
 
 Mise en place d'une chaîne DevOps complète autour d'une application : conteneurisation avec Docker, intégration continue avec GitHub Actions, puis déploiement automatisé avec Ansible.
 
-## Ce que j'ai appris
+## Apports
 
-J'ai compris toute la chaîne qui mène du code à une application en production : construire, tester automatiquement, déployer. C'est utile au-delà du développement : savoir ce qui ralentit ou fiabilise une livraison aide aussi à planifier un projet.
+Une vue d'ensemble de la chaîne qui mène du code à une application en production : construire, tester automatiquement, déployer. Un savoir utile au-delà du développement : comprendre ce qui ralentit ou fiabilise une livraison aide aussi à planifier un projet.

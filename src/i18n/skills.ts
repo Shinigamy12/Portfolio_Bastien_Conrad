@@ -5,7 +5,7 @@ export const skills: Record<Lang, { title: string; items: string[] }[]> = {
   fr: [
     {
       title: "Gestion de projet",
-      items: ["Planification de sprints", "Agile / Scrum", "Suivi des tâches (Jira)", "Priorisation", "Coordination d'équipe", "Relation client", "Présentation à un public non technique"],
+      items: ["Planification de sprints", "Agile / Scrum", "Suivi des tâches (Jira)", "Priorisation", "Coordination d'équipe", "Présentation à un public non technique"],
     },
     {
       title: "Technique",
@@ -18,7 +18,7 @@ export const skills: Record<Lang, { title: string; items: string[] }[]> = {
   en: [
     {
       title: "Project management",
-      items: ["Sprint planning", "Agile / Scrum", "Task tracking (Jira)", "Prioritisation", "Team coordination", "Client relations", "Presenting to a non-technical audience"],
+      items: ["Sprint planning", "Agile / Scrum", "Task tracking (Jira)", "Prioritisation", "Team coordination", "Presenting to a non-technical audience"],
     },
     {
       title: "Technical",

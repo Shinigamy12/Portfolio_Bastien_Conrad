@@ -14,10 +14,10 @@ ongoing: true
 
 ## Le projet
 
-Pour l'entreprise SkinomiX AI, nous développons un SaaS grand public autour de leur système d'analyse de la peau, qui recommande des produits de soin adaptés. Le projet aboutira à un POC (preuve de concept) du produit final.
+Pour l'entreprise SkinomiX AI, l'équipe développe un SaaS grand public autour de leur système d'analyse de la peau, qui recommande des produits de soin adaptés. Le projet aboutira à un POC (preuve de concept) du produit final.
 
 L'équipe échange régulièrement avec l'entreprise pour recueillir ses attentes et lui présenter l'avancement. Ses retours orientent les priorités des sprints suivants.
 
-## Ce que j'apprends
+## Apports
 
-C'est mon premier projet pour un vrai client. J'apprends à transformer des besoins exprimés par une entreprise en fonctionnalités concrètes, à gérer des attentes qui évoluent, et à cadrer ce qu'un POC doit démontrer dans le temps disponible.
+Un premier projet pour un vrai client : transformer des besoins exprimés par une entreprise en fonctionnalités concrètes, gérer des attentes qui évoluent, et cadrer ce qu'un POC doit démontrer dans le temps disponible.
